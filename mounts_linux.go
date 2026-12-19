@@ -230,7 +230,11 @@ func parseMountInfoLine(line string) (int, [11]string) {
 
 		if i == mountinfoSuperOptions {
 			// join tokens with spaces for WSL2 path=... they are split around spaces.
-			fields[i] = strings.TrimSpace(fields[i] + " " + f)
+			// Decoded whitespace can be part of a Btrfs subvolume name.
+			if sawSup {
+				fields[i] += " "
+			}
+			fields[i] += f
 			sawSup = true
 			continue
 		}

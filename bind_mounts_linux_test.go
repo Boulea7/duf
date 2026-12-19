@@ -23,6 +23,7 @@ func TestLinuxSubtreeMount(t *testing.T) {
 		{"Btrfs sibling", "45 33 0:31 /@persist-old/data /data rw - btrfs /dev/sda4 rw,subvol=/@persist", false},
 		{"Btrfs top-level subtree", "45 33 0:31 /files /files rw - btrfs /dev/sda4 rw,subvol=/", true},
 		{"Btrfs missing subvolume", "45 33 0:31 /@home /home rw - btrfs /dev/sda4 rw", false},
+		{"Btrfs trailing space in subvolume", `45 33 0:31 /@work\040/log /alias rw - btrfs /dev/sda4 rw,subvolid=256,subvol=/@work\040`, true},
 		{"Btrfs comma in name", `45 33 0:31 /@a,b/dir /alias rw - btrfs /dev/sda4 rw,subvol=/@a\054b`, true},
 		{"network export", "45 33 0:31 /export /share rw - nfs4 server:/export rw", false},
 	} {
